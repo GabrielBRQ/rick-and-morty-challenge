@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #000;
+  color: #0ff; /* Ciano Cyberpunk */
+  font-family: 'Share Tech Mono', monospace;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+.root{
+  width: 100%;
+}
+
+.app-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100%;
+  background: radial-gradient(circle at center, #111 0%, #000 100%);
+}
+
+.cyber-container {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  padding: 2rem;
+  border: 2px solid #333;
+  background: rgba(10, 10, 16, 0.9);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+  text-align: center;
+  
+  /* Efeito de linhas de TV (Scanlines) */
+  background-image: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  ), linear-gradient(
+    90deg, 
+    rgba(255, 0, 0, 0.06), 
+    rgba(0, 255, 0, 0.02), 
+    rgba(0, 0, 255, 0.06)
+  );
+  background-size: 100% 4px, 6px 100%;
+}
+
+.cyber-container::before,
+.cyber-container::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: #0ff;
+  border-style: solid;
+  transition: all 0.3s ease;
+}
+
+.cyber-container::before {
+  top: -2px; left: -2px;
+  border-width: 2px 0 0 2px;
+}
+.cyber-container::after {
+  bottom: -2px; right: -2px;
+  border-width: 0 2px 2px 0;
+}
+
+.success-bg {
+  border-color: #0f0;
+  box-shadow: 0 0 30px rgba(0, 255, 0, 0.2);
+}
+
+.fail-bg {
+  border-color: #f00;
+  box-shadow: 0 0 30px rgba(255, 0, 0, 0.2);
+}
+
+.neon-text-green {
+  color: #0f0;
+  text-shadow: 0 0 10px #0f0;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.neon-text-red {
+  color: #f00;
+  text-shadow: 0 0 10px #f00;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.loader {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #333;
+  border-top: 4px solid #0ff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+}
+
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+.glitch-text {
+  position: relative;
+  font-size: 1.5rem;
+  animation: glitch 1s infinite;
+}
+
+
+.hud-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  border-bottom: 1px solid #333;
+  padding-bottom: 10px;
+}
+
+.scan-line { color: #aaa; }
+.score-display { color: #ffd700; text-shadow: 0 0 5px #ffd700; }
+
+
+.card-frame {
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  border: 1px solid #0ff;
+  margin-bottom: 1rem;
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.1) grayscale(0.2);
+}
+
+/* Overlay de scanline passando sobre a imagem */
+.scan-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent 50%, rgba(0, 255, 255, 0.1) 51%, transparent 51%);
+  background-size: 100% 4px;
+  pointer-events: none;
+}
+
+.char-name {
+  color: #fff;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.char-species {
+  color: #666;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+}
+
+/* ANIMAÇÃO DE ENTRADA E SAÍDA (IMPORTANTE) */
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+.swipe-right {
+  animation: swipeRight 0.5s forwards; /* Forwards mantém o estado final */
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes swipeRight {
+  0% { transform: translateX(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateX(200px) rotate(10deg); opacity: 0; }
+}
+
+.controls {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.cyber-btn {
+  background: transparent;
+  border: 1px solid #0ff;
+  color: #0ff;
+  padding: 10px 20px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.2s;
+  flex: 1;
+}
+
+.cyber-btn:hover {
+  background: rgba(0, 255, 255, 0.1);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+}
+
+/* Botão ALIVE (Verde) */
+.alive-btn {
+  border-color: #0f0;
+  color: #0f0;
+}
+.alive-btn:hover {
+  background: rgba(0, 255, 0, 0.1);
+  box-shadow: 0 0 15px rgba(0, 255, 0, 0.4);
+}
+
+/* Botão DEAD (Vermelho) */
+.dead-btn {
+  border-color: #f00;
+  color: #f00;
+}
+.dead-btn:hover {
+  background: rgba(255, 0, 0, 0.1);
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
+}
